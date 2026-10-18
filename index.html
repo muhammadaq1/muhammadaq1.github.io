@@ -450,55 +450,61 @@
         <div class="works-cards">
           <!-- TODO: link the repo, demo and write-up when each project ships -->
           <article class="project">
-            <svg class="cover" viewBox="0 0 400 460" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Diagram: an AI assistant talks to an MCP server with OAuth, which calls a business app's API">
+            <svg class="cover" viewBox="0 0 400 460" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Diagram: a new lead goes to the AI agent, which researches, scores and drafts; a person approves in Slack, then the CRM is updated and the email sent">
               <defs><pattern id="dots-a" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#111"/></pattern></defs>
               <rect width="400" height="460" fill="#ffc71d"/>
               <rect width="400" height="460" fill="url(#dots-a)" opacity=".09"/>
               <g font-family="Outfit, sans-serif" text-anchor="middle">
-                <rect x="80" y="48" width="240" height="46" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
-                <text x="200" y="77" font-size="18" font-weight="600" fill="#111">AI assistant</text>
-                <path d="M200 102v26M192 110l8-8 8 8M192 120l8 8 8-8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="62" y="136" width="276" height="54" rx="16" fill="#111"/>
-                <text x="200" y="170" font-size="20" font-weight="700" fill="#ffc71d">MCP server + OAuth</text>
-                <path d="M200 198v26M192 206l8-8 8 8M192 216l8 8 8-8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="80" y="232" width="240" height="46" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
-                <text x="200" y="261" font-size="18" font-weight="600" fill="#111">business app API</text>
+                <rect x="120" y="44" width="160" height="44" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+                <text x="200" y="72" font-size="18" font-weight="600" fill="#111">new lead</text>
+                <path d="M200 96v24M192 112l8 8 8-8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="70" y="128" width="260" height="62" rx="16" fill="#111"/>
+                <text x="200" y="156" font-size="20" font-weight="700" fill="#ffc71d">AI agent</text>
+                <text x="200" y="178" font-size="13" font-weight="600" fill="#fff">research · score · draft</text>
+                <path d="M200 198v14H110v16M102 220l8 8 8-8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="30" y="236" width="160" height="46" rx="14" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+                <text x="110" y="265" font-size="16" font-weight="600" fill="#111">Slack approval</text>
+                <path d="M196 259h20M208 251l8 8-8 8" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="222" y="236" width="148" height="46" rx="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+                <text x="296" y="265" font-size="16" font-weight="600" fill="#111">CRM + email</text>
               </g>
             </svg>
             <div class="project-info">
               <p class="project-label">Coming October 2026</p>
-              <h3>MCP server for a business app</h3>
-              <p class="project-desc">Lets AI assistants like Claude work with a popular business app through its API, with OAuth login, rate-limit handling, tests and CI, and a Docker image on AWS.</p>
+              <h3>Sales/RevOps agent</h3>
+              <p class="project-desc">When a new lead comes in, the agent researches the company, scores the lead and drafts a follow-up, then asks for approval in Slack before it touches the CRM. Python, tool calling, OAuth, HubSpot and Slack, with evals that check its work.</p>
             </div>
           </article>
           <article class="project">
-            <svg class="cover" viewBox="0 0 400 460" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Diagram: an AI agent works across an inbox, a CRM and documents, and a person approves its changes">
+            <svg class="cover" viewBox="0 0 400 460" preserveAspectRatio="xMidYMin slice" role="img" aria-label="Diagram: the AI agent reaches HubSpot, Salesforce and company docs through an MCP server with OAuth, checked by 50 eval cases">
               <defs><pattern id="grid-b" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#fff" stroke-width="1"/></pattern></defs>
               <rect width="400" height="460" fill="#1e2740"/>
               <rect width="400" height="460" fill="url(#grid-b)" opacity=".07"/>
               <g font-family="Outfit, sans-serif" text-anchor="middle">
-                <path d="M86 90 170 152M200 90v62M314 90l-84 62" fill="none" stroke="#8aa2ff" stroke-width="3" stroke-linecap="round"/>
+                <rect x="130" y="40" width="140" height="46" rx="14" fill="#ffc71d"/>
+                <text x="200" y="69" font-size="19" font-weight="700" fill="#111">AI agent</text>
+                <path d="M200 86v32M200 164v14M82 192v-14h236v14M200 178v14" fill="none" stroke="#8aa2ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="80" y="118" width="240" height="46" rx="14" fill="#1e2740" stroke="#fff" stroke-width="2.5"/>
+                <text x="200" y="147" font-size="18" font-weight="600" fill="#fff">MCP server + OAuth</text>
                 <g fill="#1e2740" stroke="#fff" stroke-width="2.5">
-                  <rect x="38" y="48" width="96" height="42" rx="13"/>
-                  <rect x="152" y="48" width="96" height="42" rx="13"/>
-                  <rect x="266" y="48" width="96" height="42" rx="13"/>
+                  <rect x="30" y="192" width="104" height="42" rx="13"/>
+                  <rect x="148" y="192" width="104" height="42" rx="13"/>
+                  <rect x="266" y="192" width="104" height="42" rx="13"/>
                 </g>
-                <g font-size="17" font-weight="600" fill="#fff">
-                  <text x="86" y="75">inbox</text>
-                  <text x="200" y="75">CRM</text>
-                  <text x="314" y="75">docs</text>
+                <g font-size="15" font-weight="600" fill="#fff">
+                  <text x="82" y="219">HubSpot</text>
+                  <text x="200" y="219">Salesforce</text>
+                  <text x="318" y="219">docs (RAG)</text>
                 </g>
-                <rect x="120" y="152" width="160" height="54" rx="16" fill="#ffc71d"/>
-                <text x="200" y="186" font-size="20" font-weight="700" fill="#111">AI agent</text>
-                <path d="M200 206v28" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
-                <rect x="100" y="234" width="200" height="46" rx="14" fill="#4ade80" fill-opacity=".14" stroke="#4ade80" stroke-width="2.5"/>
-                <text x="200" y="263" font-size="17" font-weight="600" fill="#bbf7d0">person approves</text>
+                <path d="M200 234v18" stroke="#4ade80" stroke-width="3" stroke-linecap="round"/>
+                <rect x="115" y="252" width="170" height="40" rx="13" fill="#4ade80" fill-opacity=".14" stroke="#4ade80" stroke-width="2.5"/>
+                <text x="200" y="278" font-size="16" font-weight="600" fill="#bbf7d0">evals: 50 cases</text>
               </g>
             </svg>
             <div class="project-info">
-              <p class="project-label">Coming December 2026</p>
-              <h3>Business workflow agent</h3>
-              <p class="project-desc">Runs a real business workflow, like support tickets or invoices, across several systems. A person approves every change, and evals on 50 realistic cases measure accuracy, cost and time per task.</p>
+              <p class="project-label">Coming November 2026</p>
+              <h3>Full version: MCP, RAG and evals</h3>
+              <p class="project-desc">A custom MCP server for the agent's CRM tools with least-privilege access, emails grounded in product and pricing docs (Postgres and pgvector), Salesforce as a second CRM, and 50 eval cases with published accuracy, cost and time per lead. Deployed on AWS.</p>
             </div>
           </article>
         </div>
@@ -507,7 +513,7 @@
         <div class="container">
           <div class="section-head">
             <h2 id="projects-title">Projects</h2>
-            <p>Two projects I'm building in public. Each will ship with the code, a short demo and a write-up.</p>
+            <p>What I'm building in public, step by step. Each step ships with the code, a short demo and a write-up.</p>
           </div>
         </div>
       </div>
@@ -525,7 +531,7 @@
             <div class="tl-icon"><img src="assets/t-now.svg" alt=""></div>
             <div class="tl-body">
               <h3>Focusing on AI integration <span class="tag">in progress</span></h3>
-              <p>I'm focusing on AI integration: connecting AI models and agents to the tools and data companies already use, through APIs, OAuth and MCP (Model Context Protocol). I'm building <a href="#projects">two projects</a> in public, first an MCP server for a popular business app, then an AI agent that runs a real business workflow, and I'll write up what works and what breaks.</p>
+              <p>I'm focusing on AI integration: connecting AI models and agents to the tools and data companies already use, through APIs, OAuth and MCP (Model Context Protocol). I'm building <a href="#projects">an AI agent for sales teams</a> in public: it works in the CRM and Slack through APIs, OAuth and MCP, and nothing changes without a person's approval. I'll write up what works and what breaks.</p>
             </div>
           </li>
           <li class="tl-item">
@@ -642,9 +648,9 @@
                 <g transform="translate(140 90) scale(5)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></g>
               </svg>
             </div>
-            <p class="post-meta"><span class="post-tag">Coming soon</span><span class="post-date">Oct 2026</span></p>
-            <h3>Building an MCP server for a real business API: what worked and what broke</h3>
-            <p class="post-excerpt">What it took to connect Claude to a real business API: the tools, the OAuth flow, rate limits and the bugs.</p>
+            <p class="post-meta"><span class="post-tag">Coming soon</span><span class="post-date">Nov 2026</span></p>
+            <h3>Building an AI sales agent on a real CRM: what worked and what broke</h3>
+            <p class="post-excerpt">What it took to connect an agent to HubSpot and Slack: the tools, the OAuth flow, rate limits and the bugs.</p>
           </article>
           <article class="post">
             <div class="post-cover-wrap">
@@ -657,8 +663,8 @@
               </svg>
             </div>
             <p class="post-meta"><span class="post-tag">Coming soon</span><span class="post-date">Nov 2026</span></p>
-            <h3>OAuth for AI agents, explained with a working MCP server</h3>
-            <p class="post-excerpt">How OAuth works when the client is an AI agent, using the MCP server as a working example.</p>
+            <h3>OAuth for AI agents, explained with a working CRM integration</h3>
+            <p class="post-excerpt">How OAuth works when the client is an AI agent, using the sales agent as a working example.</p>
           </article>
           <article class="post">
             <div class="post-cover-wrap">
@@ -674,8 +680,8 @@
               </svg>
             </div>
             <p class="post-meta"><span class="post-tag">Coming soon</span><span class="post-date">Dec 2026</span></p>
-            <h3>An AI agent on a real workflow: accuracy, cost and time per task</h3>
-            <p class="post-excerpt">Running an agent on a real business workflow, and measuring how often it's right and what each task costs.</p>
+            <h3>Evals for an AI agent: accuracy, cost and time per lead</h3>
+            <p class="post-excerpt">How I measure whether the agent handles each lead correctly, and what each one costs.</p>
           </article>
         </div>
       </div>
