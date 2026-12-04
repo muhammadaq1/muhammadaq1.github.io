@@ -1,0 +1,6 @@
+Self-hosted font subsets (Latin) used by muhammadaq.com:
+
+- Outfit (variable), Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
+- Lato 400 and 700, Copyright 2010-2014 by tyPoland Lukasz Dziedzic (https://www.latofonts.com)
+
+Both are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

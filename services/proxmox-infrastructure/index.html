@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxmox, Ceph HA &amp; VMware Migration | Muhammad Abdul Qayyum</title>
+  <meta name="description" content="Proxmox VE cluster setup, Ceph high-availability storage, GPU passthrough and vGPU, and VMware-to-Proxmox migration for businesses. Fixed-price quote.">
+  <meta name="author" content="Muhammad Abdul Qayyum">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://muhammadaq.com/services/proxmox-infrastructure/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Abdul Qayyum">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://muhammadaq.com/services/proxmox-infrastructure/">
+  <meta property="og:title" content="Proxmox, Ceph HA &amp; VMware Migration | Muhammad Abdul Qayyum">
+  <meta property="og:description" content="Proxmox VE cluster setup, Ceph high-availability storage, GPU passthrough and vGPU, and VMware-to-Proxmox migration for businesses. Fixed-price quote.">
+  <meta property="og:image" content="https://muhammadaq.com/assets/og/proxmox.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Proxmox VE, Ceph HA and VMware-to-Proxmox migration.">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proxmox, Ceph HA &amp; VMware Migration | Muhammad Abdul Qayyum">
+  <meta name="twitter:description" content="Proxmox VE cluster setup, Ceph high-availability storage, GPU passthrough and vGPU, and VMware-to-Proxmox migration for businesses. Fixed-price quote.">
+  <meta name="twitter:image" content="https://muhammadaq.com/assets/og/proxmox.png">
+  <meta name="twitter:image:alt" content="Proxmox VE, Ceph HA and VMware-to-Proxmox migration.">
+  <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>document.documentElement.className = "js";</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://muhammadaq.com/#person",
+      "name": "Muhammad Abdul Qayyum",
+      "alternateName": "Muhammad Aq",
+      "jobTitle": "Private AI and infrastructure engineer",
+      "description": "Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox) and connects it to business tools.",
+      "url": "https://muhammadaq.com/",
+      "image": "https://muhammadaq.com/assets/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madinah",
+        "addressCountry": "SA"
+      },
+      "knowsAbout": [
+        "Private AI",
+        "Self-hosted LLMs",
+        "On-premise LLM deployment",
+        "Ollama",
+        "Proxmox VE",
+        "Ceph",
+        "GPU passthrough",
+        "NVIDIA vGPU",
+        "n8n",
+        "OpenAI API",
+        "Claude API",
+        "Model Context Protocol (MCP)",
+        "Docker",
+        "AWS",
+        "Linux"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadaq",
+        "https://github.com/muhammadaq1",
+        "https://www.fiverr.com/mdabdqayoum"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://muhammadaq.com/services/proxmox-infrastructure/#service",
+      "name": "Proxmox VE and Ceph infrastructure",
+      "serviceType": "Proxmox consulting",
+      "description": "Proxmox VE cluster setup, Ceph high-availability storage, routed storage networking, GPU passthrough and vGPU, and VMware-to-Proxmox migration.",
+      "provider": {
+        "@id": "https://muhammadaq.com/#person"
+      },
+      "areaServed": "Worldwide",
+      "url": "https://muhammadaq.com/services/proxmox-infrastructure/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadaq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Proxmox infrastructure",
+          "item": "https://muhammadaq.com/services/proxmox-infrastructure/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can you migrate our VMware VMs to Proxmox?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is how I would run it: plan the migration first, inventory the VMs, map storage and networks, test a few non-critical VMs, then move the rest in agreed windows with a rollback plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many nodes do we need for Ceph?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ceph needs at least three nodes for a healthy high-availability setup, so it can keep data copies and quorum when one node is down. For one or two servers, I recommend other storage options."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "GPU passthrough or vGPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GPU passthrough gives one VM the whole GPU. NVIDIA vGPU shares one GPU between several VMs, but it needs a supported NVIDIA card and NVIDIA licensing. The choice depends on how many workloads need the GPU at once."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work on existing clusters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. I can review, fix or extend an existing Proxmox VE or Ceph setup. I start read-only and agree any changes with you first."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="muhammadaq home"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>muhammadaq</span></a>
+      <div class="nav-right">
+        <nav aria-label="Main">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+          <ul class="nav-links" id="nav-menu"><li><a href="/services/private-ai/">Private AI</a></li><li><a href="/services/proxmox-infrastructure/" aria-current="page">Proxmox</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+        </nav>
+        <a class="talk-btn" href="/contact/"><span class="talk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head"><div class="container">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Proxmox infrastructure</span></li></ol></nav>
+      <h1>Proxmox VE, Ceph HA and VMware-to-Proxmox migration</h1>
+      <p class="lede">I build and fix Proxmox VE clusters with Ceph high-availability storage, prepare GPU servers for AI workloads, and plan moves from VMware to Proxmox.</p>
+      <div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="/work/proxmox-ceph-ha/">See the case study</a></div>
+    </div></section>
+
+    <div class="container narrow prose">
+      <h2 id="what">What I do</h2>
+      <h3>Proxmox VE cluster setup</h3>
+      <p>New clusters or extensions of existing ones: networking, storage, users and permissions, backups and updates.</p>
+      <h3>Ceph high-availability storage</h3>
+      <p>Ceph on three or more nodes with separate client and back-end networks, and Proxmox HA groups that restart VMs on healthy nodes if a node fails.</p>
+      <h3>Resilient networking</h3>
+      <p>Routed storage networks with FRR/OSPF, so storage traffic takes another path when a link goes down.</p>
+      <h3>GPU passthrough and vGPU</h3>
+      <p>GPU-ready virtual machines for AI workloads, the foundation for a <a href="/services/private-ai/">private AI server</a>.</p>
+      <h3>VMware-to-Proxmox migration</h3>
+      <p>Planning and staged migration of VMware VMs to Proxmox VE, tested on a few VMs before the rest move.</p>
+
+      <h2 id="proof">Proof</h2>
+      <p>A <a href="/work/proxmox-ceph-ha/">three-node Proxmox VE + Ceph cluster on a 25 GbE routed ring</a>, built for a freelance client and handed over with an operator guide. My Proxmox VE gig on <a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a> (vGPU, Ceph HA and LLM deployment) is rated 5.0 from 3 reviews.</p>
+    </div>
+
+
+<section class="section" id="faq" aria-labelledby="faq-title"><div class="container">
+<div class="section-head"><h2 id="faq-title">Proxmox questions</h2></div><div class="faq">
+<details><summary>Can you migrate our VMware VMs to Proxmox?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">This is how I would run it: plan the migration first, inventory the VMs, map storage and networks, test a few non-critical VMs, then move the rest in agreed windows with a rollback plan.</p></details>
+<details><summary>How many nodes do we need for Ceph?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Ceph needs at least three nodes for a healthy high-availability setup, so it can keep data copies and quorum when one node is down. For one or two servers, I recommend other storage options.</p></details>
+<details><summary>GPU passthrough or vGPU?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">GPU passthrough gives one VM the whole GPU. NVIDIA vGPU shares one GPU between several VMs, but it needs a supported NVIDIA card and NVIDIA licensing. The choice depends on how many workloads need the GPU at once.</p></details>
+<details><summary>Do you work on existing clusters?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Yes. I can review, fix or extend an existing Proxmox VE or Ceph setup. I start read-only and agree any changes with you first.</p></details>
+</div></div></section>
+<section class="section" aria-labelledby="cta-title"><div class="container"><div class="contact-box"><div class="contact-head">
+<h2 id="cta-title">Planning a Proxmox cluster or leaving VMware?</h2><p>Tell me how many hosts you have, what runs on them and what you want to change. I'll reply with questions or a fixed-price quote.</p>
+<div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="https://www.fiverr.com/mdabdqayoum" rel="noopener">See my Fiverr gigs</a></div>
+</div></div></div></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><h2>Muhammad Abdul Qayyum</h2><p>Private AI and Proxmox infrastructure for businesses. Remote from Madinah, Saudi Arabia (UTC+3).</p></div>
+        <div><h2>Services</h2><ul><li><a href="/services/private-ai/">Private AI server setup</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox and Ceph</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Case study</a></li></ul></div>
+        <div><h2>Elsewhere</h2><ul><li><a href="https://www.linkedin.com/in/muhammadaq" rel="noopener">LinkedIn</a></li><li><a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a></li><li><a href="https://github.com/muhammadaq1" rel="noopener">GitHub</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      </div>
+      <p class="copyright">© 2026 Muhammad Abdul Qayyum</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

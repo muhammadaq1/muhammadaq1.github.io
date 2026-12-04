@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Integration: APIs, n8n &amp; MCP | Muhammad Abdul Qayyum</title>
+  <meta name="description" content="AI integration services: connect self-hosted LLMs or the OpenAI and Claude APIs to your CRM and apps with APIs, n8n workflows and MCP servers.">
+  <meta name="author" content="Muhammad Abdul Qayyum">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://muhammadaq.com/services/ai-integration/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Abdul Qayyum">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://muhammadaq.com/services/ai-integration/">
+  <meta property="og:title" content="AI Integration: APIs, n8n &amp; MCP | Muhammad Abdul Qayyum">
+  <meta property="og:description" content="AI integration services: connect self-hosted LLMs or the OpenAI and Claude APIs to your CRM and apps with APIs, n8n workflows and MCP servers.">
+  <meta property="og:image" content="https://muhammadaq.com/assets/og/ai-integration.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI integration: connect your private AI to your tools.">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Integration: APIs, n8n &amp; MCP | Muhammad Abdul Qayyum">
+  <meta name="twitter:description" content="AI integration services: connect self-hosted LLMs or the OpenAI and Claude APIs to your CRM and apps with APIs, n8n workflows and MCP servers.">
+  <meta name="twitter:image" content="https://muhammadaq.com/assets/og/ai-integration.png">
+  <meta name="twitter:image:alt" content="AI integration: connect your private AI to your tools.">
+  <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>document.documentElement.className = "js";</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://muhammadaq.com/#person",
+      "name": "Muhammad Abdul Qayyum",
+      "alternateName": "Muhammad Aq",
+      "jobTitle": "Private AI and infrastructure engineer",
+      "description": "Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox) and connects it to business tools.",
+      "url": "https://muhammadaq.com/",
+      "image": "https://muhammadaq.com/assets/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madinah",
+        "addressCountry": "SA"
+      },
+      "knowsAbout": [
+        "Private AI",
+        "Self-hosted LLMs",
+        "On-premise LLM deployment",
+        "Ollama",
+        "Proxmox VE",
+        "Ceph",
+        "GPU passthrough",
+        "NVIDIA vGPU",
+        "n8n",
+        "OpenAI API",
+        "Claude API",
+        "Model Context Protocol (MCP)",
+        "Docker",
+        "AWS",
+        "Linux"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadaq",
+        "https://github.com/muhammadaq1",
+        "https://www.fiverr.com/mdabdqayoum"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://muhammadaq.com/services/ai-integration/#service",
+      "name": "AI integration",
+      "serviceType": "AI integration services",
+      "description": "Connecting self-hosted LLMs or the OpenAI and Claude APIs to business tools with REST APIs, n8n workflows and MCP servers.",
+      "provider": {
+        "@id": "https://muhammadaq.com/#person"
+      },
+      "areaServed": "Worldwide",
+      "url": "https://muhammadaq.com/services/ai-integration/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadaq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI integration",
+          "item": "https://muhammadaq.com/services/ai-integration/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can it use our own local model instead of OpenAI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A self-hosted model served through an API can be used in most of the same places as a hosted one. Where a hosted model is acceptable and better for the task, I can use the OpenAI or Claude APIs instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "n8n or custom code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "n8n is fast to build and easy for your team to change. Custom code in Python makes sense when the logic is complex or needs to be tested like software. I recommend one per workflow and explain why."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is MCP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Model Context Protocol is an open standard for giving AI assistants and agents access to tools and data in a consistent way. An MCP server exposes your tool to the model with only the actions you allow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when an API call fails?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is expected. Workflows I build retry where it is safe, log the failure, and stop and alert a person rather than guess."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="muhammadaq home"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>muhammadaq</span></a>
+      <div class="nav-right">
+        <nav aria-label="Main">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+          <ul class="nav-links" id="nav-menu"><li><a href="/services/private-ai/">Private AI</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox</a></li><li><a href="/services/ai-integration/" aria-current="page">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+        </nav>
+        <a class="talk-btn" href="/contact/"><span class="talk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head"><div class="container">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">AI integration</span></li></ol></nav>
+      <h1>AI integration: connect your private AI to your tools</h1>
+      <p class="lede">A model is only useful when it can read the right data and act in the tools your team already uses. I connect self-hosted LLMs, or the OpenAI and Claude APIs, to your apps with APIs, n8n workflows and MCP.</p>
+      <div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="/services/private-ai/">Private AI first</a></div>
+    </div></section>
+
+    <div class="container narrow prose">
+      <h2 id="what">What I connect</h2>
+      <ul class="list">
+        <li><strong>Models:</strong> your <a href="/services/private-ai/">self-hosted LLM</a>, or the OpenAI and Claude APIs.</li>
+        <li><strong>Workflows:</strong> n8n workflows for CRM updates, inbox triage, document handling and notifications.</li>
+        <li><strong>Tools for agents:</strong> MCP servers that expose only the actions you approve.</li>
+        <li><strong>Your apps:</strong> REST APIs, webhooks and OAuth sign-in to the services you use.</li>
+      </ul>
+
+      <h2 id="safe">Built to be safe to run</h2>
+      <ul class="list">
+        <li>Least privilege: each connection gets only the permissions it needs.</li>
+        <li>A person approves anything that changes data or contacts a customer.</li>
+        <li>Errors are logged and handled, not silently ignored.</li>
+      </ul>
+
+      <h2 id="proof">Proof</h2>
+      <!-- TODO(Maq) CONFIRM: the first bullet is a self-claim carried over from Maq's earlier site. Confirm it is accurate (scope, client count) before outreach points here, and add a matching case study when one can be published. -->
+      <ul class="list">
+        <li>Since late 2024: wiring the OpenAI and Claude APIs into client apps, building chatbots and automated workflows.</li>
+        <li>An n8n AI automation and CRM integration gig on <a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a>.</li>
+        <li><a href="https://github.com/muhammadaq1/before-the-fall-jev" rel="noopener">Before the Fall</a>: a game where a model makes every move under a deadline. In the recorded run, 18 correct decisions from 18 requests at a 352 ms average response time.</li>
+      </ul>
+    </div>
+
+
+<section class="section" id="faq" aria-labelledby="faq-title"><div class="container">
+<div class="section-head"><h2 id="faq-title">AI integration questions</h2></div><div class="faq">
+<details><summary>Can it use our own local model instead of OpenAI?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Yes. A self-hosted model served through an API can be used in most of the same places as a hosted one. Where a hosted model is acceptable and better for the task, I can use the OpenAI or Claude APIs instead.</p></details>
+<details><summary>n8n or custom code?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">n8n is fast to build and easy for your team to change. Custom code in Python makes sense when the logic is complex or needs to be tested like software. I recommend one per workflow and explain why.</p></details>
+<details><summary>What is MCP?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">The Model Context Protocol is an open standard for giving AI assistants and agents access to tools and data in a consistent way. An MCP server exposes your tool to the model with only the actions you allow.</p></details>
+<details><summary>What happens when an API call fails?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">It is expected. Workflows I build retry where it is safe, log the failure, and stop and alert a person rather than guess.</p></details>
+</div></div></section>
+<section class="section" aria-labelledby="cta-title"><div class="container"><div class="contact-box"><div class="contact-head">
+<h2 id="cta-title">Which tool should your AI work in?</h2><p>Tell me the tool, the task and the data involved. I'll reply with questions or a fixed-price quote.</p>
+<div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="https://www.fiverr.com/mdabdqayoum" rel="noopener">See my Fiverr gigs</a></div>
+</div></div></div></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><h2>Muhammad Abdul Qayyum</h2><p>Private AI and Proxmox infrastructure for businesses. Remote from Madinah, Saudi Arabia (UTC+3).</p></div>
+        <div><h2>Services</h2><ul><li><a href="/services/private-ai/">Private AI server setup</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox and Ceph</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Case study</a></li></ul></div>
+        <div><h2>Elsewhere</h2><ul><li><a href="https://www.linkedin.com/in/muhammadaq" rel="noopener">LinkedIn</a></li><li><a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a></li><li><a href="https://github.com/muhammadaq1" rel="noopener">GitHub</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      </div>
+      <p class="copyright">© 2026 Muhammad Abdul Qayyum</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

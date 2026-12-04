@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proxmox + Ceph HA Cluster Case Study | Muhammad Abdul Qayyum</title>
+  <meta name="description" content="How I built a three-node Proxmox VE cluster with Ceph high-availability storage on a 25 GbE routed ring with FRR/OSPF and Proxmox HA, for a freelance client.">
+  <meta name="author" content="Muhammad Abdul Qayyum">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://muhammadaq.com/work/proxmox-ceph-ha/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Muhammad Abdul Qayyum">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://muhammadaq.com/work/proxmox-ceph-ha/">
+  <meta property="og:title" content="Proxmox + Ceph HA Cluster Case Study | Muhammad Abdul Qayyum">
+  <meta property="og:description" content="How I built a three-node Proxmox VE cluster with Ceph high-availability storage on a 25 GbE routed ring with FRR/OSPF and Proxmox HA, for a freelance client.">
+  <meta property="og:image" content="https://muhammadaq.com/assets/og/case-study.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Case study: Proxmox VE + Ceph high-availability cluster on a 25 GbE routed ring.">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proxmox + Ceph HA Cluster Case Study | Muhammad Abdul Qayyum">
+  <meta name="twitter:description" content="How I built a three-node Proxmox VE cluster with Ceph high-availability storage on a 25 GbE routed ring with FRR/OSPF and Proxmox HA, for a freelance client.">
+  <meta name="twitter:image" content="https://muhammadaq.com/assets/og/case-study.png">
+  <meta name="twitter:image:alt" content="Case study: Proxmox VE + Ceph high-availability cluster on a 25 GbE routed ring.">
+  <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>document.documentElement.className = "js";</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://muhammadaq.com/#person",
+      "name": "Muhammad Abdul Qayyum",
+      "alternateName": "Muhammad Aq",
+      "jobTitle": "Private AI and infrastructure engineer",
+      "description": "Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox) and connects it to business tools.",
+      "url": "https://muhammadaq.com/",
+      "image": "https://muhammadaq.com/assets/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madinah",
+        "addressCountry": "SA"
+      },
+      "knowsAbout": [
+        "Private AI",
+        "Self-hosted LLMs",
+        "On-premise LLM deployment",
+        "Ollama",
+        "Proxmox VE",
+        "Ceph",
+        "GPU passthrough",
+        "NVIDIA vGPU",
+        "n8n",
+        "OpenAI API",
+        "Claude API",
+        "Model Context Protocol (MCP)",
+        "Docker",
+        "AWS",
+        "Linux"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadaq",
+        "https://github.com/muhammadaq1",
+        "https://www.fiverr.com/mdabdqayoum"
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Proxmox VE + Ceph high-availability cluster on a 25 GbE routed ring",
+      "author": {
+        "@id": "https://muhammadaq.com/#person"
+      },
+      "dateModified": "2026-12-04",
+      "image": "https://muhammadaq.com/assets/og/case-study.png",
+      "mainEntityOfPage": "https://muhammadaq.com/work/proxmox-ceph-ha/",
+      "about": [
+        "Proxmox VE",
+        "Ceph",
+        "High availability"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadaq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Proxmox + Ceph HA case study",
+          "item": "https://muhammadaq.com/work/proxmox-ceph-ha/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="muhammadaq home"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>muhammadaq</span></a>
+      <div class="nav-right">
+        <nav aria-label="Main">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+          <ul class="nav-links" id="nav-menu"><li><a href="/services/private-ai/">Private AI</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/" aria-current="page">Work</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+        </nav>
+        <a class="talk-btn" href="/contact/"><span class="talk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head"><div class="container narrow">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Proxmox + Ceph HA case study</span></li></ol></nav>
+      <p class="tag">Case study · Freelance client</p>
+      <h1>Proxmox VE + Ceph high-availability cluster on a 25 GbE routed ring</h1>
+      <p class="lede">A three-node Proxmox cluster on Ceph storage, built so that a failed link or a failed node does not take the workloads down.</p>
+      <dl class="facts">
+        <div><dt>Nodes</dt><dd>3 Proxmox VE nodes</dd></div>
+        <div><dt>Storage</dt><dd>Ceph on a 25 GbE routed ring</dd></div>
+        <div><dt>Handover</dt><dd>Operator guide</dd></div>
+      </dl>
+    </div></section>
+
+    <article class="container narrow prose">
+      <h2 id="goal">What the cluster had to do</h2>
+      <p>Keep virtual machines and their storage running through the failure of a single network link or a single node, with the storage traffic kept apart from client traffic.</p>
+
+      <h2 id="built">What I built</h2>
+      <h3>Resilient data path</h3>
+      <p>The Ceph back-end runs over a 25 GbE ring between the three nodes. FRR with OSPF routes Ceph traffic over any remaining link if one link fails.</p>
+      <h3>Resilient compute</h3>
+      <p>A Proxmox HA group restarts VMs on healthy nodes if a node fails.</p>
+      <h3>Clean network separation</h3>
+      <p>A public/client network carries the Ceph monitors, the Proxmox API and GUI, and client-facing traffic. A separate cluster/back-end network carries OSD-to-OSD replication over the ring.</p>
+      <h3>Handover</h3>
+      <p>The client received an operator guide. <a href="https://classic-weeder-c60.notion.site/Proxmox-Ceph-High-Availability-Ring-23c66f7aef6a809b99e5c5b99d33c3a8" rel="noopener">Read the full operator guide on Notion</a>.</p>
+      <ul class="chips"><li>Proxmox VE</li><li>Ceph</li><li>FRR/OSPF</li><li>Proxmox HA</li><li>systemd timers</li></ul>
+
+      <!-- TODO(Maq) CASE STUDY, NOT PUBLISHED: (1) add the project year only if Maq is willing (e.g. "Freelance client, 2025"); do not guess it.
+           (2) add a short "What I'd change" section (one or two things Maq would do differently next time). Only Maq has these facts; nothing is invented here.
+           When added, also add datePublished to the Article JSON-LD below. -->
+      <h2 id="why">Why it matters for private AI</h2>
+      <p>The same foundation, a Proxmox cluster with GPU passthrough or vGPU, is what I use to run <a href="/services/private-ai/">private AI servers</a> that stay up.</p>
+
+      <h2 id="more-work">More client work</h2>
+      <h3>Multi-hop OpenVPN chain on a Raspberry Pi</h3>
+      <p>Freelance client, 2023. OpenVPN, Linux routing, Raspberry Pi.</p>
+      <h3>ASP.NET Core and SQL Server hosting on Ubuntu behind HTTPS</h3>
+      <p>Freelance client, 2023. .NET 7, SQL Server 2019, Apache, TLS.</p>
+      <h3>Java web application hosting on Apache Tomcat</h3>
+      <p>Freelance client, 2023. Tomcat, Linux, DNS.</p>
+      <h3>Before the Fall (open source)</h3>
+      <p>A 2D rescue game where a model picks every move under a 35-second clock. In the recorded run, all 6 people were rescued in 28.4 seconds, with 18 correct decisions from 18 requests at a 352 ms average response time. <a href="https://github.com/muhammadaq1/before-the-fall-jev" rel="noopener">See it on GitHub</a>.</p>
+    </article>
+
+<section class="section" aria-labelledby="cta-title"><div class="container"><div class="contact-box"><div class="contact-head">
+<h2 id="cta-title">Need a cluster that survives a failure?</h2><p>Tell me how many hosts you have and what has to stay up. I'll reply with questions or a fixed-price quote.</p>
+<div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="https://www.fiverr.com/mdabdqayoum" rel="noopener">See my Fiverr gigs</a></div>
+</div></div></div></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><h2>Muhammad Abdul Qayyum</h2><p>Private AI and Proxmox infrastructure for businesses. Remote from Madinah, Saudi Arabia (UTC+3).</p></div>
+        <div><h2>Services</h2><ul><li><a href="/services/private-ai/">Private AI server setup</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox and Ceph</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Case study</a></li></ul></div>
+        <div><h2>Elsewhere</h2><ul><li><a href="https://www.linkedin.com/in/muhammadaq" rel="noopener">LinkedIn</a></li><li><a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a></li><li><a href="https://github.com/muhammadaq1" rel="noopener">GitHub</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      </div>
+      <p class="copyright">© 2026 Muhammad Abdul Qayyum</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
