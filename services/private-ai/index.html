@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private AI Server Setup: Self-Hosted LLMs | Muhammad AQ</title>
+  <meta name="description" content="Private AI server setup: self-hosted LLMs on your own GPU server or Proxmox VM, with least-privilege security and connections to your tools. Fixed-price quote.">
+  <meta name="author" content="Muhammad Abdul Qayyum">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://muhammadaq.com/services/private-ai/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Abdul Qayyum">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://muhammadaq.com/services/private-ai/">
+  <meta property="og:title" content="Private AI Server Setup: Self-Hosted LLMs | Muhammad AQ">
+  <meta property="og:description" content="Private AI server setup: self-hosted LLMs on your own GPU server or Proxmox VM, with least-privilege security and connections to your tools. Fixed-price quote.">
+  <meta property="og:image" content="https://muhammadaq.com/assets/og/private-ai.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Private AI server setup: self-hosted LLMs on your own hardware.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Private AI Server Setup: Self-Hosted LLMs | Muhammad AQ">
+  <meta name="twitter:description" content="Private AI server setup: self-hosted LLMs on your own GPU server or Proxmox VM, with least-privilege security and connections to your tools. Fixed-price quote.">
+  <meta name="twitter:image" content="https://muhammadaq.com/assets/og/private-ai.png">
+  <meta name="twitter:image:alt" content="Private AI server setup: self-hosted LLMs on your own hardware.">
+  <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>document.documentElement.className = "js";</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://muhammadaq.com/#person",
+      "name": "Muhammad Abdul Qayyum",
+      "alternateName": "Muhammad Aq",
+      "jobTitle": "Private AI and infrastructure engineer",
+      "description": "Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox) and connects it to business tools.",
+      "url": "https://muhammadaq.com/",
+      "image": "https://muhammadaq.com/assets/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madinah",
+        "addressCountry": "SA"
+      },
+      "knowsAbout": [
+        "Private AI",
+        "Self-hosted LLMs",
+        "On-premise LLM deployment",
+        "Ollama",
+        "Proxmox VE",
+        "Ceph",
+        "GPU passthrough",
+        "NVIDIA vGPU",
+        "n8n",
+        "OpenAI API",
+        "Claude API",
+        "Model Context Protocol (MCP)",
+        "Docker",
+        "AWS",
+        "Linux"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadaq",
+        "https://github.com/muhammadaq1",
+        "https://www.fiverr.com/mdabdqayoum"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://muhammadaq.com/services/private-ai/#service",
+      "name": "Private AI server setup",
+      "serviceType": "On-premise LLM deployment",
+      "description": "Deployment of self-hosted LLMs on the client's GPU server or a Proxmox VM with GPU passthrough or vGPU, secured with least-privilege access and connected to the client's tools.",
+      "provider": {
+        "@id": "https://muhammadaq.com/#person"
+      },
+      "areaServed": "Worldwide",
+      "url": "https://muhammadaq.com/services/private-ai/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadaq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Private AI server setup",
+          "item": "https://muhammadaq.com/services/private-ai/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What hardware do I need for a local LLM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly GPU memory. The model size you want decides how much VRAM you need, and that decides the GPU. Small models run on a single workstation GPU; larger ones need more memory or more than one GPU. I size it against the tasks you actually have before you buy anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a private AI server cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fixed-price packages; ask for a quote. The setup price depends on your hardware, the models, the number of users and the integrations. Hardware is bought by you, so you own it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a self-hosted LLM as good as ChatGPT or Claude?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not for every task. Open models have become very capable, but the largest hosted models are still stronger at some work. Many teams use both: a private model for sensitive data and a hosted API where that is acceptable. I help you test on your own tasks before you commit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the private AI connect to our tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The model is served through an API, so it can be connected to your apps, n8n workflows or MCP tools. See AI integration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you need permanent remote access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. I ask for the access the setup needs, for as long as it needs it. After handover you can remove my access; the guide explains how to run and update the system yourself."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="muhammadaq home"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>muhammadaq</span></a>
+      <div class="nav-right">
+        <nav aria-label="Main">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+          <ul class="nav-links" id="nav-menu"><li><a href="/services/private-ai/" aria-current="page">Private AI</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Work</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+        </nav>
+        <a class="talk-btn" href="/contact/"><span class="talk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head"><div class="container">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Private AI server setup</span></li></ol></nav>
+      <h1>Private AI server setup: self-hosted LLMs on your own hardware</h1>
+      <p class="lede">I deploy on-premise LLMs on your GPU server or a Proxmox virtual machine, lock them down with least-privilege access and connect them to your tools. Your prompts and documents stay on servers you control.</p>
+      <div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="#included">What's included</a></div>
+    </div></section>
+
+    <div class="container narrow prose">
+      <h2 id="who">Who it is for</h2>
+      <ul class="list">
+        <li>Teams that handle client, patient, legal or financial data and do not want it sent to a third-party AI API.</li>
+        <li>Companies that already own GPU servers, or a Proxmox cluster, and want to use them for AI.</li>
+        <li>Teams that want a local LLM setup their own IT can run after handover.</li>
+      </ul>
+
+      <h2 id="included">What's included</h2>
+      <h3>GPU server or Proxmox VM ready for AI</h3>
+      <p>A dedicated server, or a Proxmox VE virtual machine with GPU passthrough or NVIDIA vGPU, with drivers and monitoring set up.</p>
+      <h3>Self-hosted LLMs served through an API</h3>
+      <p>Open models served with Ollama behind an API your apps can call, plus a chat interface for your team where you want one.</p>
+      <h3>Least-privilege security</h3>
+      <p>The AI server sits on its own network segment, behind TLS and login, with each service given only the permissions it needs. No inbound access that the job doesn't require.</p>
+      <h3>Connections to your tools</h3>
+      <p>Optional: connect the private model to your apps through APIs, n8n workflows or MCP. See <a href="/services/ai-integration/">AI integration</a>.</p>
+      <h3>Handover guide</h3>
+      <p>A written guide covering how to run, update and restart everything, so you are not dependent on me.</p>
+
+      <h2 id="how">How on-premise LLM deployment works</h2>
+      <ol class="steps">
+        <li><strong>Scope.</strong> Which tasks, which data, how many users, and what hardware is already there.</li>
+        <li><strong>Size.</strong> Pick models that fit your GPU memory and test them on your own examples.</li>
+        <li><strong>Build.</strong> Set up the server or VM, the model server, access control and the connections you need.</li>
+        <li><strong>Hand over.</strong> Walk your team through it and leave the guide.</li>
+      </ol>
+
+      <h2 id="proof">Proof</h2>
+      <ul class="list">
+        <li>Since late 2024 I've been running self-hosted LLMs on clients' GPU servers and wiring the OpenAI and Claude APIs into client apps.</li>
+        <li>A <a href="/work/proxmox-ceph-ha/">Proxmox VE + Ceph high-availability cluster</a> built for a freelance client, with an operator guide.</li>
+        <li>5.0 on <a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a> from 4 reviews. Three of them are on my gig for AI-ready Proxmox VE with vGPU, Ceph HA and LLM deployment.</li>
+      </ul>
+    </div>
+
+<section class="section" id="faq" aria-labelledby="faq-title"><div class="container">
+<div class="section-head"><h2 id="faq-title">Private AI questions</h2></div><div class="faq">
+<details><summary>What hardware do I need for a local LLM?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Mostly GPU memory. The model size you want decides how much VRAM you need, and that decides the GPU. Small models run on a single workstation GPU; larger ones need more memory or more than one GPU. I size it against the tasks you actually have before you buy anything.</p></details>
+<details><summary>How much does a private AI server cost?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Fixed-price packages; ask for a quote. The setup price depends on your hardware, the models, the number of users and the integrations. Hardware is bought by you, so you own it.</p></details>
+<details><summary>Is a self-hosted LLM as good as ChatGPT or Claude?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Not for every task. Open models have become very capable, but the largest hosted models are still stronger at some work. Many teams use both: a private model for sensitive data and a hosted API where that is acceptable. I help you test on your own tasks before you commit.</p></details>
+<details><summary>Can the private AI connect to our tools?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Yes. The model is served through an API, so it can be connected to your apps, n8n workflows or MCP tools. See <a href="/services/ai-integration/">AI integration</a>.</p></details>
+<details><summary>Do you need permanent remote access?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">No. I ask for the access the setup needs, for as long as it needs it. After handover you can remove my access; the guide explains how to run and update the system yourself.</p></details>
+</div></div></section>
+<section class="section" aria-labelledby="cta-title"><div class="container"><div class="contact-box"><div class="contact-head">
+<h2 id="cta-title">Tell me what you want to run privately</h2><p>Send a short message with the data involved, how many people will use it and the hardware you have. I'll reply with questions or a fixed-price quote.</p>
+<div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Hire me on Fiverr</a></div>
+</div></div></div></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><h2>Muhammad Abdul Qayyum</h2><p>Private AI and Proxmox infrastructure for businesses. Remote from Madinah, Saudi Arabia (UTC+3).</p></div>
+        <div><h2>Services</h2><ul><li><a href="/services/private-ai/">Private AI server setup</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox and Ceph</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Case study</a></li></ul></div>
+        <div><h2>Elsewhere</h2><ul><li><a href="https://www.linkedin.com/in/muhammadaq" rel="noopener">LinkedIn</a></li><li><a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a></li><li><a href="https://github.com/muhammadaq1" rel="noopener">GitHub</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      </div>
+      <p class="copyright">© 2026 Muhammad Abdul Qayyum</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>
