@@ -1,19 +1,18 @@
 # muhammadaq.com
 
-Personal site of Muhammad Abdul Qayyum: private AI server setup, Proxmox infrastructure, VMware-to-Proxmox migration and AI integration.
+Personal site of Muhammad Abdul Qayyum: private AI server setup, Proxmox infrastructure and AI integration.
 
 Plain static HTML and CSS served by GitHub Pages. There is no build step.
 
 ## Structure
 
 - `index.html` home
-- `services/private-ai/`, `services/proxmox-infrastructure/`, `services/vmware-to-proxmox-migration/`, `services/ai-integration/`
+- `services/private-ai/`, `services/proxmox-infrastructure/`, `services/ai-integration/`
 - `work/proxmox-ceph-ha/` case study
-- `guides/` index plus one folder per article
 - `about/`, `contact/`, `404.html`
 - `assets/site.css`, `assets/site.js`, self-hosted fonts in `assets/fonts/`, Open Graph images in `assets/og/`
-- `robots.txt`, `sitemap.xml`, `llms.txt` (plain-text site summary for AI assistants), and `feed.xml` (RSS for the guides, generated only once guides are published). Update them when pages change.
-- **Held pages:** `guides/` and `services/vmware-to-proxmox-migration/` are drafts: `noindex`, not in the nav, sitemap or llms.txt, and not linked from other pages, until the owner approves them.
+- `robots.txt`, `sitemap.xml`, `llms.txt` (plain-text site summary for AI assistants), Update them when pages change.
+- **Held pages:** the four `/guides/` articles and `/services/vmware-to-proxmox-migration/` are drafts and are deliberately **not in this repository**. They need the owner's real, tested material first. When he approves them, set `PUBLISH_GUIDES` / `PUBLISH_MIGRATION` to `True` in the generator, rebuild and open a new PR.
 
 ## Switches waiting on the owner (TODO)
 
