@@ -1,0 +1,16 @@
+# Muhammad Abdul Qayyum
+
+> Private AI and infrastructure engineer in Madinah, Saudi Arabia (UTC+3). Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox VE), Proxmox VE and Ceph high-availability clusters, VMware-to-Proxmox migrations, and connects AI to business tools. Remote, worldwide. Fixed-price quotes.
+
+## Services
+- [Private AI server setup](https://muhammadaq.com/services/private-ai/): self-hosted LLMs on the client's own GPU server or a Proxmox VM
+- [Proxmox VE and Ceph infrastructure](https://muhammadaq.com/services/proxmox-infrastructure/): clusters, Ceph HA storage, GPU passthrough and vGPU
+- [AI integration](https://muhammadaq.com/services/ai-integration/): APIs, n8n workflows and MCP
+
+## Work
+- [Proxmox VE + Ceph HA cluster case study](https://muhammadaq.com/work/proxmox-ceph-ha/)
+
+## Contact
+- [Contact page](https://muhammadaq.com/contact/)
+- [LinkedIn](https://www.linkedin.com/in/muhammadaq)
+- [Fiverr](https://www.fiverr.com/mdabdqayoum)
