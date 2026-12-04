@@ -1,4 +1,4 @@
-/* Analytics: OFF until Maq picks a tool. Set ONE value below, commit, and it loads on every page.
+/* Analytics: Cloudflare Web Analytics is ON via a static beacon tag in every page head (build.py). Leave CF_BEACON_TOKEN empty to avoid double counting.
    TODO(Maq): Recommended: Cloudflare Web Analytics (free, no cookies, no consent banner needed). Paste the token from the Cloudflare dashboard.
    Alternative: GA4 measurement ID "G-XXXXXXXXXX" (sets cookies; EU/UK visitors then need a consent banner). Never put secrets here: these IDs are public by design. */
 (function () {
