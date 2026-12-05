@@ -1,14 +1,23 @@
 # Muhammad Abdul Qayyum
 
+> lastmod: 2026-12-05
+
 > Private AI and infrastructure engineer in Madinah, Saudi Arabia (UTC+3). Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox VE), Proxmox VE and Ceph high-availability clusters, VMware-to-Proxmox migration planning, and connects AI to business tools. Remote, worldwide. Fixed-price quotes.
 
 ## Services
 - [Private AI server setup](https://muhammadaq.com/services/private-ai/): self-hosted LLMs on the client's own GPU server or a Proxmox VM
 - [Proxmox VE and Ceph infrastructure](https://muhammadaq.com/services/proxmox-infrastructure/): clusters, Ceph HA storage, GPU passthrough and vGPU
+- [VMware to Proxmox migration](https://muhammadaq.com/services/vmware-to-proxmox-migration/): planned, batched, reversible migrations
 - [AI integration](https://muhammadaq.com/services/ai-integration/): APIs, n8n workflows and MCP
 
 ## Work
 - [Proxmox VE + Ceph HA cluster case study](https://muhammadaq.com/work/proxmox-ceph-ha/)
+
+## Guides
+- [Run Ollama on Proxmox with NVIDIA GPU passthrough](https://muhammadaq.com/guides/ollama-proxmox-gpu-passthrough/): Pass an NVIDIA GPU through to a Proxmox VM, install Ollama, and confirm the model runs on the GPU, not the CPU.
+- [Local LLM hardware requirements: how much GPU memory you need](https://muhammadaq.com/guides/local-llm-gpu-memory/): The simple formula, real model sizes from the Ollama library, and why context length and concurrent users change the answer.
+- [Ollama production deployment on Ubuntu with Open WebUI](https://muhammadaq.com/guides/ollama-open-webui-ubuntu/): Keep Ollama off the network, put Open WebUI behind TLS and real accounts, and avoid the Docker-bypasses-UFW trap.
+- [What does a private AI server cost?](https://muhammadaq.com/guides/private-ai-server-cost/): GPU memory, users, documents, redundancy, power and upkeep: what moves the price, and how to compare it with a hosted API.
 
 ## Contact
 - [Contact page](https://muhammadaq.com/contact/)

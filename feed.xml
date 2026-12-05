@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Muhammad Abdul Qayyum: guides</title>
+  <link>https://muhammadaq.com/guides/</link>
+  <atom:link href="https://muhammadaq.com/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Guides on private AI servers, local LLMs and Proxmox VE.</description>
+  <language>en</language>
+  <lastBuildDate>Sat, 05 Dec 2026 09:00:00 +0300</lastBuildDate>
+  <item>
+    <title>Run Ollama on Proxmox with NVIDIA GPU passthrough</title>
+    <link>https://muhammadaq.com/guides/ollama-proxmox-gpu-passthrough/</link>
+    <guid isPermaLink="true">https://muhammadaq.com/guides/ollama-proxmox-gpu-passthrough/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Ollama Proxmox GPU passthrough: pass an NVIDIA GPU to a VM, install Ollama, and confirm the model runs on the GPU, not the CPU.</description>
+  </item>
+  <item>
+    <title>Local LLM hardware requirements: how much GPU memory you need</title>
+    <link>https://muhammadaq.com/guides/local-llm-gpu-memory/</link>
+    <guid isPermaLink="true">https://muhammadaq.com/guides/local-llm-gpu-memory/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Local LLM hardware requirements: how much VRAM for an LLM, real Ollama model sizes, and how to size a GPU for a local or on-premise LLM before you buy.</description>
+  </item>
+  <item>
+    <title>Ollama production deployment on Ubuntu with Open WebUI</title>
+    <link>https://muhammadaq.com/guides/ollama-open-webui-ubuntu/</link>
+    <guid isPermaLink="true">https://muhammadaq.com/guides/ollama-open-webui-ubuntu/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Ollama production deployment on Ubuntu: keep Ollama on localhost, run an Open WebUI Docker deployment behind TLS, and avoid exposing the API.</description>
+  </item>
+  <item>
+    <title>What does a private AI server cost?</title>
+    <link>https://muhammadaq.com/guides/private-ai-server-cost/</link>
+    <guid isPermaLink="true">https://muhammadaq.com/guides/private-ai-server-cost/</guid>
+    <pubDate>Sat, 05 Dec 2026 09:00:00 +0300</pubDate>
+    <description>Private AI server cost explained: what drives local LLM cost and setup cost, and how to compare an on-premise LLM with a hosted API.</description>
+  </item>
+</channel>
+</rss>
