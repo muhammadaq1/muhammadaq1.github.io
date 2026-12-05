@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VMware to Proxmox Migration Service | Muhammad Abdul Qayyum</title>
+  <meta name="description" content="VMware to Proxmox VE migration service: inventory, target design, pilot, batched cutover with rollback, and handover. ESXi and vSphere to Proxmox, remote.">
+  <meta name="author" content="Muhammad Abdul Qayyum">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://muhammadaq.com/services/vmware-to-proxmox-migration/">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <link rel="alternate" type="application/rss+xml" title="Muhammad Abdul Qayyum: guides" href="https://muhammadaq.com/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Muhammad Abdul Qayyum">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://muhammadaq.com/services/vmware-to-proxmox-migration/">
+  <meta property="og:title" content="VMware to Proxmox Migration Service | Muhammad Abdul Qayyum">
+  <meta property="og:description" content="VMware to Proxmox VE migration service: inventory, target design, pilot, batched cutover with rollback, and handover. ESXi and vSphere to Proxmox, remote.">
+  <meta property="og:image" content="https://muhammadaq.com/assets/og/vmware-migration.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VMware to Proxmox migration service: planned, reversible ESXi and vSphere moves.">
+  <meta property="og:image:type" content="image/png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VMware to Proxmox Migration Service | Muhammad Abdul Qayyum">
+  <meta name="twitter:description" content="VMware to Proxmox VE migration service: inventory, target design, pilot, batched cutover with rollback, and handover. ESXi and vSphere to Proxmox, remote.">
+  <meta name="twitter:image" content="https://muhammadaq.com/assets/og/vmware-migration.png">
+  <meta name="twitter:image:alt" content="VMware to Proxmox migration service: planned, reversible ESXi and vSphere moves.">
+  <link rel="preload" href="/assets/fonts/outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/lato-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script>document.documentElement.className = "js";</script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "956035df35554b50b71a310b556cca96"}'></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://muhammadaq.com/#person",
+      "name": "Muhammad Abdul Qayyum",
+      "alternateName": "Muhammad Aq",
+      "jobTitle": "Private AI and infrastructure engineer",
+      "description": "Sets up private, self-hosted AI (on-premise LLMs on GPU servers built on Proxmox) and connects it to business tools.",
+      "url": "https://muhammadaq.com/",
+      "email": "hello@muhammadaq.com",
+      "image": "https://muhammadaq.com/assets/apple-touch-icon.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Madinah",
+        "addressCountry": "SA"
+      },
+      "knowsAbout": [
+        "Private AI",
+        "Self-hosted LLMs",
+        "On-premise LLM deployment",
+        "Ollama",
+        "Proxmox VE",
+        "Ceph",
+        "GPU passthrough",
+        "NVIDIA vGPU",
+        "n8n",
+        "OpenAI API",
+        "Claude API",
+        "Model Context Protocol (MCP)",
+        "Docker",
+        "AWS",
+        "Linux"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/muhammadaq",
+        "https://github.com/muhammadaq1",
+        "https://www.fiverr.com/mdabdqayoum"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://muhammadaq.com/services/vmware-to-proxmox-migration/#service",
+      "name": "VMware to Proxmox migration",
+      "serviceType": "VMware to Proxmox VE migration",
+      "description": "Inventory, target design, pilot, batched cutover with rollback, and handover for moving VMware ESXi and vSphere VMs to Proxmox VE.",
+      "provider": {
+        "@id": "https://muhammadaq.com/#person"
+      },
+      "areaServed": "Worldwide",
+      "url": "https://muhammadaq.com/services/vmware-to-proxmox-migration/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://muhammadaq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Proxmox infrastructure",
+          "item": "https://muhammadaq.com/services/proxmox-infrastructure/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "VMware to Proxmox migration",
+          "item": "https://muhammadaq.com/services/vmware-to-proxmox-migration/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does a VMware to Proxmox migration take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the number of VMs, how much data has to move and the downtime windows you can give. After the inventory I give you a schedule in writing, VM by VM, before anything moves."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we migrate without downtime?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually each VM needs a short downtime window while its final data is copied and it boots on Proxmox. Critical VMs can be planned so the window is as small as possible and agreed with you in advance. I won't promise zero downtime before I've seen your environment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we have to move everything at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Most teams move in batches, starting with non-critical VMs, and keep VMware running until each batch is confirmed working on Proxmox. Running both for a while is normal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What about our backups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Backups get planned as part of the target design, for example with Proxmox Backup Server or your existing backup tool if it supports Proxmox, and restores are tested before production VMs move."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you migrate Windows VMs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Windows guests need the right storage and network drivers (VirtIO) for Proxmox. Getting that wrong is a common reason a migrated VM won't boot, so it's planned and tested in the pilot."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/" aria-label="muhammadaq home"><img src="/assets/favicon.svg" alt="" width="34" height="34"><span>muhammadaq</span></a>
+      <div class="nav-right">
+        <nav aria-label="Main">
+          <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+          <ul class="nav-links" id="nav-menu"><li><a href="/services/private-ai/">Private AI</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Work</a></li><li><a href="/guides/">Guides</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li></ul>
+        </nav>
+        <a class="talk-btn" href="/contact/"><span class="talk-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.7A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Get a quote</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-head"><div class="container">
+      <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox infrastructure</a></li><li><span aria-current="page">VMware to Proxmox migration</span></li></ol></nav>
+      <h1>VMware to Proxmox migration service, planned and reversible</h1>
+      <p class="lede">A planned, reversible VMware to Proxmox migration service for ESXi and vSphere: a written inventory and target design, a pilot on a few VMs, then batched cutover with a rollback step for every window, and handover documentation for your team.</p>
+      <div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a migration quote</a><a class="btn btn-ghost" href="#how">How it works</a></div>
+    </div></section>
+
+    <div class="container narrow prose">
+
+      <h2 id="why">Why teams look at Broadcom VMware alternatives</h2>
+      <p>Since Broadcom bought VMware, perpetual licences have ended and customers have been moved to subscriptions. If you are weighing Broadcom VMware alternatives, Proxmox VE is open source, licensed per CPU socket for its optional support subscription, and runs the same kinds of workloads: Windows and Linux VMs, clusters, high availability and shared storage. This page describes a planned, reversible VMware to Proxmox migration service for ESXi and vSphere, not a completed client case study.</p>
+
+      <h2 id="how">How this VMware to Proxmox migration service works</h2>
+      <ol class="steps">
+        <li><strong>Inventory.</strong> Every VM, its resources, storage, networks, and any vSphere-specific features it relies on, such as vSAN, NSX, DRS or HA rules.</li>
+        <li><strong>Target design.</strong> Proxmox cluster layout, storage (Ceph, ZFS or existing SAN/NAS), networks and VLANs, backups and HA. You review it before anything is built.</li>
+        <li><strong>Build and test.</strong> The Proxmox side is built and tested first: failover, backup and restore, and performance against your current baseline.</li>
+        <li><strong>Pilot.</strong> A few non-critical VMs move first, so the method is proven on your systems, not in theory.</li>
+        <li><strong>Batched cutover.</strong> The remaining VMs move in agreed windows, each with a written rollback step back to VMware.</li>
+        <li><strong>Handover.</strong> As-built documentation and an operator guide, so your team can run Proxmox without me.</li>
+      </ol>
+
+      <h2 id="included">What's included in a VMware to Proxmox migration</h2>
+      <ul class="list">
+        <li>A written inventory and migration plan, with the order of VMs and the downtime window for each.</li>
+        <li>A Proxmox VE cluster built to the plan, with Ceph high-availability storage if you have three or more nodes.</li>
+        <li>Conversion and import of VMs, including VirtIO drivers for Windows guests.</li>
+        <li>Backup jobs and a tested restore.</li>
+        <li>A rollback step for every batch, written before the window starts.</li>
+        <li>Handover documentation.</li>
+      </ul>
+
+      <h2 id="not">What I won't promise</h2>
+      <p>I won't promise zero downtime or a fixed number of days before seeing your environment. Some VMware features have no one-click equivalent on Proxmox and need a different design. I'll tell you which ones in the inventory, before you commit.</p>
+
+      <h2 id="proof">Proof</h2>
+      <p>I have not published a VMware-to-Proxmox migration case study. The proof I can show today is on the target platform: a <a href="/work/proxmox-ceph-ha/">three-node Proxmox VE + Ceph high-availability cluster on a 25 GbE routed ring</a>, built for a freelance client and handed over with an operator guide, and the same stack I build and document in my own homelab. My Proxmox VE gig on <a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a> (vGPU, Ceph HA and LLM deployment) is rated 5.0 from 4 reviews.</p>
+
+    </div>
+
+<section class="section" aria-labelledby="mig-guides-title"><div class="container"><div class="section-head"><h2 id="mig-guides-title">Planning AI on the new cluster?</h2><p>Proxmox is also a good base for private AI on your own GPUs.</p></div><div class="cards two"><article class="card"><p class="kicker">Guide · 9 min read</p><h3><a class="card-link" href="/guides/ollama-proxmox-gpu-passthrough/">Run Ollama on Proxmox with NVIDIA GPU passthrough</a></h3><p>Pass an NVIDIA GPU through to a Proxmox VM, install Ollama, and confirm the model runs on the GPU, not the CPU.</p></article><article class="card"><p class="kicker">Guide · 8 min read</p><h3><a class="card-link" href="/guides/local-llm-gpu-memory/">Local LLM hardware requirements: how much GPU memory you need</a></h3><p>The simple formula, real model sizes from the Ollama library, and why context length and concurrent users change the answer.</p></article></div><p class="quotes-note"><a href="/guides/">All guides</a></p></div></section>
+<section class="section" id="faq" aria-labelledby="faq-title"><div class="container">
+<div class="section-head"><h2 id="faq-title">Migration questions</h2></div><div class="faq">
+<details><summary>How long does a VMware to Proxmox migration take?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">It depends on the number of VMs, how much data has to move and the downtime windows you can give. After the inventory I give you a schedule in writing, VM by VM, before anything moves.</p></details>
+<details><summary>Can we migrate without downtime?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Usually each VM needs a short downtime window while its final data is copied and it boots on Proxmox. Critical VMs can be planned so the window is as small as possible and agreed with you in advance. I won't promise zero downtime before I've seen your environment.</p></details>
+<details><summary>Do we have to move everything at once?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">No. Most teams move in batches, starting with non-critical VMs, and keep VMware running until each batch is confirmed working on Proxmox. Running both for a while is normal.</p></details>
+<details><summary>What about our backups?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Backups get planned as part of the target design, for example with Proxmox Backup Server or your existing backup tool if it supports Proxmox, and restores are tested before production VMs move.</p></details>
+<details><summary>Can you migrate Windows VMs?<svg class="plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v14M1 8h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary><p class="answer">Yes. Windows guests need the right storage and network drivers (VirtIO) for Proxmox. Getting that wrong is a common reason a migrated VM won't boot, so it's planned and tested in the pilot.</p></details>
+</div></div></section>
+<section class="section" aria-labelledby="cta-title"><div class="container"><div class="contact-box"><div class="contact-head">
+<h2 id="cta-title">Leaving VMware?</h2><p>Tell me how many hosts and VMs you have, what storage you use and when your VMware renewal is due. I'll reply with questions or a fixed-price quote for the plan.</p>
+<div class="btn-row left"><a class="btn btn-primary" href="/contact/">Get a quote</a><a class="btn btn-ghost" href="mailto:hello@muhammadaq.com">Email me</a><a class="btn btn-ghost" href="https://www.fiverr.com/mdabdqayoum" rel="noopener">See my Fiverr gigs</a></div>
+</div></div></div></section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div><h2>Muhammad Abdul Qayyum</h2><p>Private AI and Proxmox infrastructure for businesses. Remote from Madinah, Saudi Arabia (UTC+3).</p></div>
+        <div><h2>Services</h2><ul><li><a href="/services/private-ai/">Private AI server setup</a></li><li><a href="/services/proxmox-infrastructure/">Proxmox and Ceph</a></li><li><a href="/services/vmware-to-proxmox-migration/">VMware to Proxmox</a></li><li><a href="/services/ai-integration/">AI integration</a></li><li><a href="/work/proxmox-ceph-ha/">Case study</a></li><li><a href="/guides/">Guides</a></li></ul></div>
+        <div><h2>Elsewhere</h2><ul><li><a href="mailto:hello@muhammadaq.com">hello@muhammadaq.com</a></li><li><a href="https://www.linkedin.com/in/muhammadaq" rel="noopener">LinkedIn</a></li><li><a href="https://www.fiverr.com/mdabdqayoum" rel="noopener">Fiverr</a></li><li><a href="https://github.com/muhammadaq1" rel="noopener">GitHub</a></li><li><a href="/contact/">Contact</a></li></ul></div>
+      </div>
+      <p class="copyright">© 2026 Muhammad Abdul Qayyum</p>
+    </div>
+  </footer>
+  <script src="/assets/site.js" defer></script>
+</body>
+</html>

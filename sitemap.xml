@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://muhammadaq.com/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://muhammadaq.com/services/private-ai/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://muhammadaq.com/services/proxmox-infrastructure/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://muhammadaq.com/services/ai-integration/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://muhammadaq.com/work/proxmox-ceph-ha/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://muhammadaq.com/about/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://muhammadaq.com/contact/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://muhammadaq.com/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/services/private-ai/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/services/proxmox-infrastructure/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/services/vmware-to-proxmox-migration/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/services/ai-integration/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/work/proxmox-ceph-ha/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/guides/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/guides/ollama-proxmox-gpu-passthrough/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/guides/local-llm-gpu-memory/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/guides/ollama-open-webui-ubuntu/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/guides/private-ai-server-cost/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/about/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://muhammadaq.com/contact/</loc><lastmod>2026-12-05</lastmod></url>
 </urlset>
